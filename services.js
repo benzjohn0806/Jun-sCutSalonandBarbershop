@@ -116,8 +116,8 @@
     catalog.innerHTML = CATEGORIES.map(function (c) {
         var items = SERVICES.filter(function (s) { return s.cat === c.id; });
         return '<section class="svc-group" id="cat-' + c.id + '" data-cat="' + c.id + '">' +
-            '<header class="svc-group-head"><span class="svc-group-icon cat-' + c.id + '">' + icon(c.icon, 'ico ico-lg') + '</span>' +
-            '<div><h2>' + esc(c.name) + '</h2><p>' + esc(c.blurb) + '</p></div></header>' +
+            '<div class="svc-group-head"><span class="svc-group-icon cat-' + c.id + '">' + icon(c.icon, 'ico ico-lg') + '</span>' +
+            '<div><h2>' + esc(c.name) + '</h2><p>' + esc(c.blurb) + '</p></div></div>' +
             '<div class="svc-grid">' + items.map(card).join('') + '</div></section>';
     }).join('') + '<p class="svc-empty" id="serviceEmpty" hidden>No services match your search. Try a different word, or <a href="contact.html">ask us</a>.</p>';
 
