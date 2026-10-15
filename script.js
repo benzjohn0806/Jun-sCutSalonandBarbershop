@@ -64,42 +64,8 @@ document.addEventListener('DOMContentLoaded', function() {
             const today = new Date().toISOString().split('T')[0];
             bookDateInput.setAttribute('min', today);
         }
-        
-        bookingForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const fullName = document.getElementById('fullName');
-            const phone = document.getElementById('phone');
-            const service = document.getElementById('service');
-            const date = document.getElementById('date');
-            const time = document.getElementById('time');
-            
-            const fullNameValue = fullName ? fullName.value : '';
-            const phoneValue = phone ? phone.value : '';
-            const serviceValue = service ? service.value : '';
-            const dateValue = date ? date.value : '';
-            const timeValue = time ? time.value : '';
-            
-            if (!fullNameValue || !phoneValue || !serviceValue || !dateValue || !timeValue) {
-                alert('Please fill in all required fields (*)');
-                return;
-            }
-            
-            // Hide form, show success message
-            bookingForm.style.display = 'none';
-            if (successDiv) {
-                successDiv.style.display = 'block';
-            }
-            
-            // Log booking data (can be replaced with actual API call)
-            console.log('Booking submitted:', {
-                fullName: fullNameValue,
-                phone: phoneValue,
-                service: serviceValue,
-                date: dateValue,
-                time: timeValue
-            });
-        });
+        // NOTE: the submit handler for this form (full validation) lives in the
+        // "APPOINTMENT BOOKING FORM" block further down, so it only runs once.
     }
     
     // ========================================
@@ -358,25 +324,38 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     // ========================================
-    // 14. WINDOW LOAD ANIMATIONS
+    // 14. SCROLL REVEAL + WINDOW LOAD
+    // (replaces the old "fade every section on load" effect)
     // ========================================
     window.addEventListener('load', function() {
         document.body.classList.add('loaded');
-        
-        // Add fade-in animation to sections
-        const sections = document.querySelectorAll('section');
-        sections.forEach(function(section, index) {
-            section.style.opacity = '0';
-            section.style.transform = 'translateY(20px)';
-            section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-            
-            setTimeout(function() {
-                section.style.opacity = '1';
-                section.style.transform = 'translateY(0)';
-            }, 100 + (index * 100));
-        });
     });
-    
+
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(function(el) { io.observe(el); });
+    } else {
+        revealEls.forEach(function(el) { el.classList.add('in'); });
+    }
+
+    // Keep the mobile menu button's aria-expanded in sync
+    const menuBtn = document.getElementById('hamburger');
+    const menuList = document.getElementById('nav-menu');
+    if (menuBtn && menuList) {
+        document.addEventListener('click', function() {
+            setTimeout(function() {
+                menuBtn.setAttribute('aria-expanded', menuList.classList.contains('active') ? 'true' : 'false');
+            }, 0);
+        });
+    }
 });
 
 
@@ -613,7 +592,13 @@ document.addEventListener('DOMContentLoaded', function() {
         const phoneInput = document.getElementById('phone');
         const serviceSelect = document.getElementById('service');
         const dateInput = document.getElementById('date');
+        const timeInput = document.getElementById('time');
         const messageInput = document.getElementById('message');
+        
+        // Clears the red error border on a field (was referenced but never defined)
+        function hideError(el) {
+            if (el) el.style.borderColor = '';
+        }
         
 // ========== FULL NAME - Letters and spaces only ==========
 if (fullNameInput) {
@@ -667,6 +652,7 @@ if (fullNameInput) {
             const phone = phoneInput ? phoneInput.value.trim() : '';
             const service = serviceSelect ? serviceSelect.value : '';
             const date = dateInput ? dateInput.value : '';
+            const time = timeInput ? timeInput.value : '';
             
             // Validation array
             let errors = [];
@@ -677,6 +663,7 @@ if (fullNameInput) {
             if (phoneInput) phoneInput.style.borderColor = '#e0d5c5';
             if (serviceSelect) serviceSelect.style.borderColor = '#e0d5c5';
             if (dateInput) dateInput.style.borderColor = '#e0d5c5';
+            if (timeInput) timeInput.style.borderColor = '#e0d5c5';
             
             // Validate Full Name
             if (!fullName) {
@@ -723,6 +710,12 @@ if (fullNameInput) {
                 }
             }
             
+            // Validate Time
+            if (!time) {
+                errors.push('Please select a preferred time');
+                if (timeInput) timeInput.style.borderColor = '#e74c3c';
+            }
+            
             // Show errors if any
             if (errors.length > 0) {
                 alert('Please fix the following:\n\n• ' + errors.join('\n• '));
@@ -742,7 +735,11 @@ if (fullNameInput) {
                 email: email || 'Not provided',
                 phone: phone,
                 service: service,
+                serviceName: serviceSelect && serviceSelect.selectedOptions[0] ? serviceSelect.selectedOptions[0].text : '',
+                servicePrice: (document.getElementById('servicePrice') || {}).value || '',
+                serviceDuration: (document.getElementById('serviceDuration') || {}).value || '',
                 date: date,
+                time: time,
                 timestamp: new Date().toISOString()
             });
         });

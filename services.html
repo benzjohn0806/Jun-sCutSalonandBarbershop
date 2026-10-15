@@ -5,489 +5,109 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Our Services | Jun's Cut Salon and Barbershop</title>
+    <meta name="description" content="Browse every service and price at Jun's Cut: haircuts, color, rebonding, treatments, nails, waxing, lashes and more. Book any service in one click.">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/jpg" href="./favicon.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
 </head>
 
 <body>
     <header>
-        <nav class="navbar">
-            <a href="index.html" class="nav-logo">
-                <img src="./junscut.jpg" alt="Logo" class="logo">
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="nav-logo" aria-label="Jun's Cut Salon and Barbershop - home">
+                <img src="./junscut-white.jpg" alt="Jun's Cut Salon and Barbershop" class="logo" width="838" height="164">
             </a>
-            <button class="hamburger" id="hamburger">
+            <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
             <ul class="nav-menu" id="nav-menu">
                 <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
-                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
-                <li class="nav-item"><a href="features.html" class="nav-link">Features</a></li>
                 <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
-                <li class="nav-item"><a href="book.html" class="nav-link">Book Now</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
+                <li class="nav-item"><a href="gallery.html" class="nav-link">Gallery</a></li>
                 <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="nav-item"><a href="book.html" class="nav-link nav-cta">Book Now</a></li>
             </ul>
         </nav>
         <div class="nav-overlay" id="nav-overlay"></div>
     </header>
 
     <main>
-        <!-- Page Hero Banner -->
         <section class="page-hero services-hero">
-            <div class="page-hero-overlay"></div>
             <div class="page-hero-content">
                 <h1>Our Services</h1>
-                <p>Premium grooming at affordable prices</p>
+                <p>Premium grooming at affordable prices. Pick a service and book it in one click.</p>
                 <div class="breadcrumb">
                     <a href="index.html">Home</a> <span>/</span> <span class="current">Services</span>
                 </div>
             </div>
         </section>
 
-        <!-- Services Accordion Section -->
-        <section id="services" class="services-accordion-section">
+        <section id="services" class="catalog">
             <div class="container">
-                <div class="section-header">
-                    <span class="section-tag">What We Offer</span>
-                    <h2>Explore Our <span class="gold-text">Services</span></h2>
-                    <p>Choose from a wide range of professional hair and beauty services</p>
+                <div class="catalog-bar">
+                    <div class="catalog-bar-inner">
+                        <div class="chips" id="serviceTabs" role="toolbar" aria-label="Service categories"></div>
+                        <label class="search-box">
+                            <span class="sr-only" style="position:absolute;left:-9999px">Search services</span>
+                            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                            <input type="search" id="serviceSearch" placeholder="Search services..." autocomplete="off">
+                        </label>
+                    </div>
+                    <p class="catalog-status" id="serviceStatus" aria-live="polite"></p>
                 </div>
 
-                <div class="services-accordion">
-                    <!-- Hair Services -->
-                    <div class="accordion-item" data-category="hair">
-                        <button class="accordion-btn">
-                            <div class="accordion-icon"><i class="fas fa-cut"></i></div>
-                            <span>Hair Services</span>
-                            <i class="fas fa-chevron-down accordion-arrow"></i>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="service-table">
-                                <div class="service-row">
-                                    <span class="service-name">Hair Cut Men</span>
-                                    <span class="service-price">₱120.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">+ Shampoo Conditioner</span>
-                                    <span class="service-price">₱30.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Hair Cut Women</span>
-                                    <span class="service-price">₱150.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">+ Shampoo Conditioner</span>
-                                    <span class="service-price">₱30.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Hair Iron</span>
-                                    <span class="service-price">₱250.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Hair Iron (Long Hair)</span>
-                                    <span class="service-price">₱350.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Coldwave Short</span>
-                                    <span class="service-price">₱600.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Coldwave Medium</span>
-                                    <span class="service-price">₱800.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Coldwave Bra Length</span>
-                                    <span class="service-price">₱1,000.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Coldwave w/ Treatment</span>
-                                    <span class="service-price">₱1,500.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Hair & Make up</span>
-                                    <span class="service-price">₱800.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Brow Shaving</span>
-                                    <span class="service-price">₱50.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Threading</span>
-                                    <span class="service-price">₱150.00</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div id="serviceCatalog"></div>
 
-                    <!-- Color Services -->
-                    <div class="accordion-item" data-category="color">
-                        <button class="accordion-btn">
-                            <div class="accordion-icon"><i class="fas fa-palette"></i></div>
-                            <span>Color Services</span>
-                            <i class="fas fa-chevron-down accordion-arrow"></i>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="service-table">
-                                <div class="service-row">
-                                    <span class="service-name">Roots Color</span>
-                                    <span class="service-price">₱500.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Hair Color start at</span>
-                                    <span class="service-price">₱1,000.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Hair Color w/ Treatment & Cut</span>
-                                    <span class="service-price">₱1,500.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Hair Color w/ Botox & Cut</span>
-                                    <span class="service-price">₱1,800.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Hair Color w/ Brazilian Keratin</span>
-                                    <span class="service-price">₱2,000.00</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <p class="services-note">Click a card to highlight it, then press <strong>Book This Service</strong> and it will be pre-selected in the booking form. Times shown are estimates and can vary with hair length and design.</p>
+            </div>
+        </section>
 
-                    <!-- Brazilian & Rebond -->
-                    <div class="accordion-item" data-category="brazilian">
-                        <button class="accordion-btn">
-                            <div class="accordion-icon"><i class="fas fa-magic"></i></div>
-                            <span>Brazilian & Rebond</span>
-                            <i class="fas fa-chevron-down accordion-arrow"></i>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="service-table">
-                                <div class="service-row">
-                                    <span class="service-name">Brazilian Blowout</span>
-                                    <span class="service-price">₱800.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Brazilian Keratin</span>
-                                    <span class="service-price">₱1,000.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Brazilian Prime</span>
-                                    <span class="service-price">₱2,000.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Rebond</span>
-                                    <span class="service-price">₱1,200.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Kerabond</span>
-                                    <span class="service-price">₱1,500.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Organic Rebond</span>
-                                    <span class="service-price">₱1,500.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Rebond w/ Brazilian Botox</span>
-                                    <span class="service-price">₱2,000.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Rebond w/ Brazilian Keratin</span>
-                                    <span class="service-price">₱2,500.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Rebond w/ Hair Color & Botox</span>
-                                    <span class="service-price">₱3,000.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Japanese Rebond w/ Treatment</span>
-                                    <span class="service-price">₱2,500.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Japanese Rebond w/ Hair Color</span>
-                                    <span class="service-price">₱2,800.00</span>
-                                </div>
-                            </div>
-                        </div>
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Not sure what you need? <em>Just ask.</em></h2>
+                    <p>Tell us what you have in mind and we'll point you to the right service.</p>
+                    <div class="cta-buttons">
+                        <a href="book.html" class="btn-primary btn-large">Book an Appointment <i class="fas fa-calendar-check"></i></a>
+                        <a href="contact.html" class="btn-outline btn-large">Contact Us</a>
                     </div>
-
-                    <!-- Treatment -->
-                    <div class="accordion-item" data-category="treatment">
-                        <button class="accordion-btn">
-                            <div class="accordion-icon"><i class="fas fa-spa"></i></div>
-                            <span>Treatment</span>
-                            <i class="fas fa-chevron-down accordion-arrow"></i>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="service-table">
-                                <div class="service-row">
-                                    <span class="service-name">Cellophane Clear</span>
-                                    <span class="service-price">₱500.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Hair Spa</span>
-                                    <span class="service-price">₱300.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Hot Oil</span>
-                                    <span class="service-price">₱250.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Hair Spa Loreal</span>
-                                    <span class="service-price">₱800.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Hair Mask</span>
-                                    <span class="service-price">₱400.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Keratin Mask</span>
-                                    <span class="service-price">₱300.00</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Removal Services -->
-                    <div class="accordion-item" data-category="removal">
-                        <button class="accordion-btn">
-                            <div class="accordion-icon"><i class="fas fa-eraser"></i></div>
-                            <span>Removal Services</span>
-                            <i class="fas fa-chevron-down accordion-arrow"></i>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="service-table">
-                                <div class="service-row">
-                                    <span class="service-name">Gel Polish (My work)</span>
-                                    <span class="service-price">₱150.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Gel Polish (Not my work)</span>
-                                    <span class="service-price">₱200.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Soft Gel (My work)</span>
-                                    <span class="service-price">₱150.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Soft Gel (Not my work)</span>
-                                    <span class="service-price">₱200.00</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Nail Care -->
-                    <div class="accordion-item" data-category="nail">
-                        <button class="accordion-btn">
-                            <div class="accordion-icon"><i class="fas fa-hand-peace"></i></div>
-                            <span>Nail Care</span>
-                            <i class="fas fa-chevron-down accordion-arrow"></i>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="service-table">
-                                <div class="service-row">
-                                    <span class="service-name">Classic Manicure</span>
-                                    <span class="service-price">₱120.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Classic Pedicure</span>
-                                    <span class="service-price">₱130.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Mani Gel</span>
-                                    <span class="service-price">₱350.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Pedi Gel</span>
-                                    <span class="service-price">₱450.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Soft Gel Plain</span>
-                                    <span class="service-price">₱899.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Soft Gel Full Design</span>
-                                    <span class="service-price">₱1,800.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Foot Spa</span>
-                                    <span class="service-price">₱250.00</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Add-Ons -->
-                    <div class="accordion-item" data-category="addons">
-                        <button class="accordion-btn">
-                            <div class="accordion-icon"><i class="fas fa-plus-circle"></i></div>
-                            <span>Add-Ons</span>
-                            <i class="fas fa-chevron-down accordion-arrow"></i>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="service-table">
-                                <div class="service-row">
-                                    <span class="service-name">Rhine Stone</span>
-                                    <span class="service-price">₱20.00+</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">French Tip</span>
-                                    <span class="service-price">₱30.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Nail Art</span>
-                                    <span class="service-price">₱20.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Ombre</span>
-                                    <span class="service-price">₱25.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Chrome</span>
-                                    <span class="service-price">₱40.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Stickers</span>
-                                    <span class="service-price">₱10.00</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Waxing -->
-                    <div class="accordion-item" data-category="waxing">
-                        <button class="accordion-btn">
-                            <div class="accordion-icon"><i class="fas fa-feather-alt"></i></div>
-                            <span>Waxing</span>
-                            <i class="fas fa-chevron-down accordion-arrow"></i>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="service-table">
-                                <div class="service-row">
-                                    <span class="service-name">Underarm Wax</span>
-                                    <span class="service-price">₱250.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Half Leg Wax</span>
-                                    <span class="service-price">₱500.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Full Leg Wax</span>
-                                    <span class="service-price">₱600.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Half Arms Wax</span>
-                                    <span class="service-price">₱350.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Full Arms Wax</span>
-                                    <span class="service-price">₱450.00</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Other Services -->
-                    <div class="accordion-item" data-category="other">
-                        <button class="accordion-btn">
-                            <div class="accordion-icon"><i class="fas fa-ellipsis-h"></i></div>
-                            <span>Other Services</span>
-                            <i class="fas fa-chevron-down accordion-arrow"></i>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="service-table">
-                                <div class="service-row">
-                                    <span class="service-name">Foot Spa w/ Mani & Pedi</span>
-                                    <span class="service-price">₱500.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Foot Spa w/ Gel & Pedi</span>
-                                    <span class="service-price">₱1,200.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Eyelash Lift</span>
-                                    <span class="service-price">₱500.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Eyelash Lift (NATURAL LOOK)</span>
-                                    <span class="service-price">₱500.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Eyelash Extension (CAT EYE)</span>
-                                    <span class="service-price">₱800.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Eyelash Extension (MASCARA EFFECT)</span>
-                                    <span class="service-price">₱1,000.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Eyebrow Tint</span>
-                                    <span class="service-price">₱300.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Eyebrow (Lamination w/tint)</span>
-                                    <span class="service-price">₱500.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Ear Candling</span>
-                                    <span class="service-price">₱150.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Hand Paraffin Wax</span>
-                                    <span class="service-price">₱300.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Foot Paraffin Wax</span>
-                                    <span class="service-price">₱400.00</span>
-                                </div>
-                                <div class="service-row">
-                                    <span class="service-name">Foot Reflex</span>
-                                    <span class="service-price">₱400.00</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Call to Action -->
-                <div class="services-cta">
-                    <p>Ready to book your service?</p>
-                    <a href="book.html" class="btn-primary">Book an Appointment Now <i class="fas fa-calendar-check"></i></a>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Enhanced Footer -->
-<footer>
+    <footer>
     <div class="footer-content">
         <div class="footer-col">
             <div class="footer-logo">
-                <img src="./junscut.jpg" alt="Jun's Cut Logo">
+                <img src="./junscut-white.jpg" alt="Jun's Cut Salon and Barbershop logo">
             </div>
             <p>Premium haircuts and grooming services in the heart of Makati. Your style, our passion.</p>
             <div class="social-links">
-                <a href="https://www.facebook.com/profile.php?id=61584180612265" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61584180612265" target="_blank" rel="noopener" aria-label="Jun's Cut on Facebook"><i class="fab fa-facebook-f"></i></a>
             </div>
         </div>
         <div class="footer-col">
             <h4>Quick Links</h4>
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About Us</a></li>
-                <li><a href="features.html">Features</a></li>
                 <li><a href="services.html">Services</a></li>
-                <li><a href="book.html">Book Now</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="features.html">Features</a></li>
                 <li><a href="contact.html">Contact</a></li>
+                <li><a href="book.html">Book Now</a></li>
             </ul>
         </div>
         <div class="footer-col">
             <h4>Visit Us</h4>
-            <p><i class="fas fa-location-dot"></i> Unit 110–111, Cartagena Suites,<br> Poblacion, Makati City, Philippines</p>
-            <p><i class="fas fa-phone"></i> +63 927 558 8671</p>
-            <p><i class="fas fa-envelope"></i> junluter1016@gmail.com</p>
+            <p><i class="fas fa-location-dot"></i> Unit 110&ndash;111, Cartagena Suites,<br> Poblacion, Makati City, Philippines</p>
+            <p><i class="fas fa-phone"></i> <a href="tel:+639275588671" style="text-decoration:none">+63 927 558 8671</a></p>
+            <p><i class="fas fa-envelope"></i> <a href="mailto:junluter1016@gmail.com" style="text-decoration:none">junluter1016@gmail.com</a></p>
         </div>
         <div class="footer-col">
             <h4>Opening Hours</h4>
@@ -502,8 +122,9 @@
     </div>
 </footer>
 
-    <script src="script.js"></script>
-    
+<script src="services-data.js"></script>
+<script src="services.js"></script>
+<script src="script.js"></script>
 </body>
 
 </html>
