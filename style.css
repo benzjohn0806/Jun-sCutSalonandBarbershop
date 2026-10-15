@@ -113,6 +113,11 @@ body > header {
     background: #ffffff;
     box-shadow: 0 1px 0 var(--line), 0 6px 24px -18px rgba(44, 14, 25, .5);
 }
+/* thin gold line along the bottom edge of the header */
+body > header::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+    background: var(--gold); pointer-events: none;
+}
 .navbar {
     max-width: 1320px; margin: 0 auto; height: var(--nav-h); padding: 0 2rem;
     display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
